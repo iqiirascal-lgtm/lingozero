@@ -92,11 +92,16 @@ button, input, select { font-family: inherit; }
   z-index: 20;
 }
 
-.brand { display: flex; align-items: center; gap: 10px; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
 
 .brand-logo-img {
   width: 36px;
   height: 36px;
+  min-width: 36px;
+  max-width: 36px;
+  min-height: 36px;
+  max-height: 36px;
+  object-fit: contain;
   border-radius: 10px;
   display: block;
   flex-shrink: 0;

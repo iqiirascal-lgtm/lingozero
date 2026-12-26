@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#4F46E5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>LingoZero — Belajar Bahasa Inggris dari 0</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <!-- Top App Bar -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">LZ</div>
+        <div>
+          <h1 class="brand-title">LingoZero</h1>
+          <p class="brand-sub" id="header-subtitle">Inggris dari 0</p>
+        </div>
+      </div>
+      <div class="top-stats">
+        <div class="stat-pill streak-pill" title="Streak Harian">
+          <span>🔥</span>
+          <span id="stat-streak">0</span>
+        </div>
+        <div class="stat-pill xp-pill" title="Total XP">
+          <span>⚡</span>
+          <span id="stat-xp">0</span>
+        </div>
+        <button id="btn-settings" class="icon-btn" aria-label="Pengaturan" title="Pengaturan">
+          ⚙️
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Viewport -->
+    <main id="main-content" class="main-content">
+      <!-- HOME TAB -->
+      <section id="tab-home" class="tab-panel active" aria-label="Beranda">
+        <div class="hero-card">
+          <div class="hero-top-row">
+            <div>
+              <button id="btn-open-badges" class="rank-pill-btn" title="Lihat Pangkat &amp; Lencana">
+                <span id="home-rank-label">🌱 Pemula 0</span>
+                <span class="rank-sep">•</span>
+                <span id="home-badge-count">🏆 0/8</span>
+              </button>
+              <h2 class="hero-title" id="hero-greeting">Target Hari Ini</h2>
+            </div>
+            <div class="hero-pct-badge" id="daily-overall-pct">0%</div>
+          </div>
+          <div class="progress-track">
+            <div id="daily-overall-bar" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="rank-sub-row">
+            <span id="home-rank-next">100 XP lagi naik pangkat</span>
+            <button id="btn-open-badges-link" class="hero-link-btn">Lihat Lencana ›</button>
+          </div>
+          <div class="mission-grid" id="daily-checklist"></div>
+        </div>
+
+        <!-- 7-Day Activity Strip -->
+        <div class="activity-card">
+          <div class="activity-head">
+            <span>📊 Aktivitas 7 Hari</span>
+            <span class="muted-sm" id="activity-week-total">0 aksi minggu ini</span>
+          </div>
+          <div class="activity-days" id="activity-7days"></div>
+        </div>
+
+        <div class="section-row">
+          <h3 class="section-heading">Jalur Belajar (3 Fase)</h3>
+          <button id="home-blitz-shortcut" class="text-btn">⚡ Main 60 Detik</button>
+        </div>
+
+        <div class="phase-list">
+          <button class="phase-card" data-nav="vocab">
+            <div class="phase-icon phase-1">📚</div>
+            <div class="phase-info">
+              <div class="phase-top">
+                <span class="phase-tag">FASE 1 • KOSAKATA</span>
+                <span class="phase-count" id="home-vocab-stat">0 / 300</span>
+              </div>
+              <h4>Hafal 20 Kata / Hari</h4>
+              <p>Flashcard, kata sulit &amp; tantangan 60 detik</p>
+            </div>
+            <span class="chevron">›</span>
+          </button>
+
+          <button class="phase-card" data-nav="grammar">
+            <div class="phase-icon phase-2">🧩</div>
+            <div class="phase-info">
+              <div class="phase-top">
+                <span class="phase-tag">FASE 2 • GRAMMAR</span>
+                <span class="phase-count" id="home-grammar-stat">0 / 20</span>
+              </div>
+              <h4>Grammar Lengkap (Lv 1–4)</h4>
+              <p>Materi bertahap, anti-salah &amp; susun kalimat</p>
+            </div>
+            <span class="chevron">›</span>
+          </button>
+
+          <button class="phase-card" data-nav="speak">
+            <div class="phase-icon phase-3">🎙️</div>
+            <div class="phase-info">
+              <div class="phase-top">
+                <span class="phase-tag">FASE 3 • SPEAKING</span>
+                <span class="phase-count" id="home-speak-stat">0 dilatih</span>
+              </div>
+              <h4>Latihan Speak English</h4>
+              <p>Tirukan suara, dialog &amp; bicara bebas</p>
+            </div>
+            <span class="chevron">›</span>
+          </button>
+        </div>
+
+        <div class="quick-tip-card" id="home-tip-card">
+          <div class="tip-header">
+            <span>💡 Tips Singkat</span>
+            <button id="btn-next-tip" class="text-btn">Ganti tips ↻</button>
+          </div>
+          <p id="daily-tip-text"></p>
+        </div>
+      </section>
+
+      <!-- VOCAB TAB -->
+      <section id="tab-vocab" class="tab-panel" aria-label="Vocabulary 20 per Hari">
+        <div class="panel-header">
+          <div>
+            <h2>Vocab 20 / Hari</h2>
+            <p class="muted">15 Hari • 300 kata paling sering dipakai</p>
+          </div>
+          <div class="segmented-mini">
+            <button class="pill-btn active" data-vocab-view="learn">Belajar</button>
+            <button class="pill-btn" data-vocab-view="bank">Bank Kata</button>
+          </div>
+        </div>
+
+        <!-- Learn View -->
+        <div id="vocab-learn-view">
+          <div class="day-scroller" id="vocab-day-scroller" role="tablist" aria-label="Pilih Hari"></div>
+
+          <div class="day-compact-bar">
+            <div class="day-compact-info">
+              <span class="badge-soft" id="vocab-day-badge">Hari 1</span>
+              <h3 id="vocab-day-title">Sapaan &amp; Kata Dasar</h3>
+            </div>
+            <span class="day-progress-pill" id="vocab-day-memorized">0/20</span>
+          </div>
+          <div class="progress-track sm" style="margin-bottom: 12px;">
+            <div id="vocab-day-bar" class="progress-fill emerald" style="width: 0%"></div>
+          </div>
+
+          <!-- Quick Tools Strip: Hard Words + Vocab-to-Speak Bridge -->
+          <div class="quick-tools-strip">
+            <button id="btn-hard-deck" class="tool-chip warn">
+              🔄 Kata Sulit (<span id="hard-count-badge">0</span>)
+            </button>
+            <button id="btn-vocab-speak-bridge" class="tool-chip indigo">
+              🎙️ Ucapkan Hari Ini
+            </button>
+          </div>
+
+          <div class="segmented-tabs">
+            <button class="seg-btn active" data-vocab-mode="cards">🃏 Kartu</button>
+            <button class="seg-btn" data-vocab-mode="list">📋 Daftar</button>
+            <button class="seg-btn" data-vocab-mode="quiz">✍️ Kuis</button>
+            <button class="seg-btn" data-vocab-mode="blitz">⚡ 60 Detik</button>
+          </div>
+
+          <!-- Mode 1: Flashcard (also handles Hard Words Review) -->
+          <div id="vocab-mode-cards" class="vocab-subpanel active">
+            <div id="hard-mode-banner" class="mode-banner hidden">
+              <span>🔄 Sedang mengulang <strong>Kata Sulit</strong></span>
+              <button id="btn-exit-hard" class="text-btn">Kembali ke Hari</button>
+            </div>
+
+            <div class="card-counter-row">
+              <button id="fc-prev" class="mini-nav-btn" aria-label="Kata sebelumnya">‹ Sebelumnya</button>
+              <span id="fc-counter">1 / 20</span>
+              <button id="fc-next" class="mini-nav-btn" aria-label="Kata berikutnya">Berikutnya ›</button>
+            </div>
+
+            <div class="flashcard" id="flashcard">
+              <div class="fc-top-row">
+                <span class="pos-tag" id="fc-pos">noun</span>
+                <span class="fav-btn" id="fc-status-badge">Baru</span>
+              </div>
+
+              <div class="fc-main">
+                <div class="fc-word" id="fc-word">Hello</div>
+                <div class="fc-phonetic">
+                  <span id="fc-ipa">/həˈloʊ/</span>
+                  <span class="dot">•</span>
+                  <span id="fc-indo-read">he-lo</span>
+                </div>
+                <div class="fc-audio-row">
+                  <button class="audio-btn primary" id="fc-speak-word">🔊 Dengar</button>
+                  <button class="audio-btn" id="fc-speak-slow">🐢 Pelan</button>
+                </div>
+              </div>
+
+              <div class="fc-divider"></div>
+
+              <div id="fc-meaning-area" class="fc-meaning-area">
+                <button id="fc-reveal-btn" class="reveal-btn">👁️ Ketuk untuk lihat arti &amp; contoh</button>
+                <div id="fc-answer-box" class="fc-answer-box hidden">
+                  <div class="fc-meaning" id="fc-meaning">Halo</div>
+                  <div class="fc-example-box">
+                    <div class="fc-ex-en-row">
+                      <p class="fc-ex-en" id="fc-ex-en">"Hello, my name is Budi."</p>
+                      <button class="mini-audio-btn" id="fc-speak-ex" title="Dengar contoh kalimat">🔊</button>
+                    </div>
+                    <p class="fc-ex-id" id="fc-ex-id">"Halo, nama saya Budi."</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="fc-actions-pair">
+              <button id="fc-mark-hard" class="btn-outline warn">🔄 Perlu Ulang</button>
+              <button id="fc-mark-known" class="btn-solid emerald">✅ Sudah Hafal</button>
+            </div>
+          </div>
+
+          <!-- Mode 2: List of 20 words -->
+          <div id="vocab-mode-list" class="vocab-subpanel hidden">
+            <div id="vocab-day-list" class="word-list"></div>
+          </div>
+
+          <!-- Mode 3: Daily Quiz -->
+          <div id="vocab-mode-quiz" class="vocab-subpanel hidden">
+            <div id="vocab-quiz-container" class="quiz-box"></div>
+          </div>
+
+          <!-- Mode 4: 60-Second Blitz Challenge -->
+          <div id="vocab-mode-blitz" class="vocab-subpanel hidden">
+            <div id="vocab-blitz-container" class="quiz-box"></div>
+          </div>
+
+          <!-- Mode 5: Vocab -> Speak Bridge -->
+          <div id="vocab-mode-speak" class="vocab-subpanel hidden">
+            <div class="mode-banner">
+              <span>🎙️ Jembatan Bicara: <strong id="vs-day-label">Hari 1</strong></span>
+              <button id="btn-exit-vspeak" class="text-btn">Tutup</button>
+            </div>
+            <div class="speak-card">
+              <div class="speak-card-top">
+                <span class="badge-soft" id="vs-word-badge">Hello</span>
+                <span class="muted-sm" id="vs-counter">1 / 20</span>
+              </div>
+              <div class="sh-sentence" id="vs-sentence">Hello, how are you?</div>
+              <div class="sh-phonetic" id="vs-read">dibaca: he-lo</div>
+              <div class="sh-id" id="vs-id">Halo, apa kabar?</div>
+
+              <div class="sh-audio-actions">
+                <button id="vs-listen-normal" class="audio-btn primary">🔊 Dengar Kalimat</button>
+                <button id="vs-listen-slow" class="audio-btn">🐢 Pelan</button>
+              </div>
+
+              <div class="mic-zone">
+                <button id="vs-mic-btn" class="mic-btn">
+                  <span>🎙️</span>
+                  <span id="vs-mic-label">Ucapkan Kalimat Ini</span>
+                </button>
+                <p class="mic-hint" id="vs-mic-hint">Ucapkan contoh kalimatnya agar kosakata menempel</p>
+              </div>
+
+              <div id="vs-result-box" class="speak-result hidden">
+                <div class="result-score-row">
+                  <span>Akurasi</span>
+                  <strong id="vs-score-pct">0%</strong>
+                </div>
+                <div class="word-diff" id="vs-word-diff"></div>
+                <p class="heard-text">Terdengar: <em id="vs-heard-text">...</em></p>
+              </div>
+            </div>
+            <div class="sh-nav-row">
+              <button id="vs-prev" class="btn-outline">‹ Sebelumnya</button>
+              <button id="vs-ok" class="btn-solid emerald">✅ Bisa</button>
+              <button id="vs-next" class="btn-outline">Berikutnya ›</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bank View -->
+        <div id="vocab-bank-view" class="hidden">
+          <div class="search-bar-box">
+            <input type="search" id="vocab-search-input" class="text-input" placeholder="Cari kata Inggris atau arti..." />
+          </div>
+          <div class="filter-chips">
+            <button class="chip-btn active" data-bank-filter="all">Semua (300)</button>
+            <button class="chip-btn" data-bank-filter="known">Hafal</button>
+            <button class="chip-btn" data-bank-filter="hard">Perlu Ulang</button>
+          </div>
+          <div id="vocab-bank-list" class="word-list"></div>
+        </div>
+      </section>
+
+      <!-- GRAMMAR TAB -->
+      <section id="tab-grammar" class="tab-panel" aria-label="Grammar Lengkap">
+        <div id="grammar-overview">
+          <div class="panel-header">
+            <div>
+              <h2>Grammar Lengkap</h2>
+              <p class="muted">4 Level • 20 modul bertahap hingga mahir</p>
+            </div>
+          </div>
+
+          <div class="grammar-progress-banner">
+            <div class="grammar-banner-top">
+              <strong id="grammar-mastered-count">0 / 20 Modul Dikuasai</strong>
+              <span class="muted-sm">Lulus kuis ≥ 70%</span>
+            </div>
+            <div class="progress-track sm">
+              <div id="grammar-overall-bar" class="progress-fill indigo" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div id="grammar-level-tabs" class="segmented-tabs" role="tablist" aria-label="Pilih Level Grammar"></div>
+          <div id="grammar-levels-container"></div>
+        </div>
+
+        <!-- Grammar Lesson Detail View -->
+        <div id="grammar-detail" class="hidden">
+          <button id="grammar-back-btn" class="back-btn">‹ Daftar Modul</button>
+          <div class="lesson-header-card">
+            <span class="badge-soft" id="gl-level-badge">Level 1</span>
+            <h2 id="gl-title">Judul Modul</h2>
+            <p class="muted" id="gl-subtitle"></p>
+          </div>
+
+          <div class="segmented-tabs">
+            <button class="seg-btn active" data-gl-tab="material">📖 Materi &amp; Rumus</button>
+            <button class="seg-btn" data-gl-tab="practice">🎯 Latihan Soal</button>
+          </div>
+
+          <div id="gl-material-pane" class="lesson-pane"></div>
+          <div id="gl-practice-pane" class="lesson-pane hidden"></div>
+        </div>
+      </section>
+
+      <!-- SPEAK TAB -->
+      <section id="tab-speak" class="tab-panel" aria-label="Speak English">
+        <div class="panel-header">
+          <div>
+            <h2>Speak English</h2>
+            <p class="muted">Biasakan mulut &amp; telinga bicara Inggris</p>
+          </div>
+        </div>
+
+        <div class="segmented-tabs">
+          <button class="seg-btn active" data-speak-mode="shadowing">🔁 Tirukan</button>
+          <button class="seg-btn" data-speak-mode="roleplay">💬 Dialog</button>
+          <button class="seg-btn" data-speak-mode="freestyle">🗣️ Bebas</button>
+          <button class="seg-btn" data-speak-mode="pronounce">👄 Bunyi</button>
+        </div>
+
+        <!-- Mode 1: Shadowing -->
+        <div id="speak-shadowing" class="speak-pane active">
+          <div class="category-pills" id="shadow-category-pills"></div>
+
+          <div class="speak-card">
+            <div class="speak-card-top">
+              <span class="badge-soft" id="sh-level">Pemula 0</span>
+              <span class="muted-sm" id="sh-counter">1 / 7</span>
+            </div>
+
+            <div class="sh-sentence" id="sh-en">Hello, nice to meet you!</div>
+            <div class="sh-phonetic" id="sh-phonetic">he-lo, nais tu mit yu</div>
+            <div class="sh-id" id="sh-id">Halo, senang bertemu denganmu!</div>
+
+            <div class="sh-audio-actions">
+              <button id="sh-listen-normal" class="audio-btn primary">🔊 Dengar</button>
+              <button id="sh-listen-slow" class="audio-btn">🐢 Pelan</button>
+            </div>
+
+            <div class="mic-zone">
+              <button id="sh-mic-btn" class="mic-btn">
+                <span class="mic-icon">🎙️</span>
+                <span id="sh-mic-label">Ketuk &amp; Bicara</span>
+              </button>
+              <p class="mic-hint" id="sh-mic-hint">Ucapkan kalimat di atas dengan lantang</p>
+            </div>
+
+            <div id="sh-result-box" class="speak-result hidden">
+              <div class="result-score-row">
+                <span>Akurasi Pengucapan</span>
+                <strong id="sh-score-pct">0%</strong>
+              </div>
+              <div class="word-diff" id="sh-word-diff"></div>
+              <p class="heard-text">Terdengar: <em id="sh-heard-text">...</em></p>
+            </div>
+          </div>
+
+          <div class="sh-nav-row">
+            <button id="sh-prev" class="btn-outline">‹ Sebelumnya</button>
+            <button id="sh-self-ok" class="btn-solid emerald">✅ Bisa</button>
+            <button id="sh-next" class="btn-outline">Berikutnya ›</button>
+          </div>
+        </div>
+
+        <!-- Mode 2: Roleplay Dialog -->
+        <div id="speak-roleplay" class="speak-pane hidden">
+          <div id="roleplay-selector" class="roleplay-grid"></div>
+          <div id="roleplay-stage" class="hidden">
+            <button id="rp-back-btn" class="back-btn">‹ Situasi Lain</button>
+            <div class="rp-header-card">
+              <h3 id="rp-title">Memesan Kopi</h3>
+              <p class="muted-sm" id="rp-desc"></p>
+            </div>
+            <div id="rp-chat-thread" class="chat-thread"></div>
+            <div id="rp-user-turn" class="rp-user-turn"></div>
+          </div>
+        </div>
+
+        <!-- Mode 3: Freestyle Speaking -->
+        <div id="speak-freestyle" class="speak-pane hidden">
+          <div class="speak-card">
+            <div class="speak-card-top">
+              <span class="badge-soft">Topik Bebas</span>
+              <button id="fs-next-prompt" class="text-btn">Ganti Topik ↻</button>
+            </div>
+            <h3 id="fs-topic-title" style="margin-bottom:4px;">Perkenalkan Dirimu</h3>
+            <p class="muted-sm" id="fs-topic-desc">Coba bicara 2–4 kalimat tentang dirimu sendiri.</p>
+
+            <div class="starter-box">
+              <div class="starter-label">Contoh pembuka kalimat:</div>
+              <ul id="fs-starters" class="starter-list"></ul>
+            </div>
+
+            <div class="mic-zone">
+              <button id="fs-mic-btn" class="mic-btn">
+                <span class="mic-icon">🎙️</span>
+                <span id="fs-mic-label">Mulai Bicara Bebas</span>
+              </button>
+              <p class="mic-hint" id="fs-mic-hint">Bicara santai saja, tidak perlu sempurna</p>
+            </div>
+
+            <div id="fs-transcript-box" class="transcript-box hidden">
+              <div class="transcript-head">
+                <span>Hasil Suaramu:</span>
+                <span id="fs-word-count" class="badge-soft">0 kata</span>
+              </div>
+              <p id="fs-transcript-text" class="fs-text"></p>
+              <div class="fs-actions">
+                <button id="fs-playback-btn" class="audio-btn">🔊 Putar</button>
+                <button id="fs-save-btn" class="btn-solid emerald">💾 Simpan (+15 XP)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode 4: Pronunciation Guide -->
+        <div id="speak-pronounce" class="speak-pane hidden">
+          <p class="muted-sm" style="margin-bottom: 12px;">Ketuk kata di bawah untuk mendengar perbedaan bunyi yang sering tertukar.</p>
+          <div id="pronounce-list" class="pronounce-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav" aria-label="Navigasi Utama">
+      <button class="nav-item active" data-tab="home">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">Beranda</span>
+      </button>
+      <button class="nav-item" data-tab="vocab">
+        <span class="nav-icon">📚</span>
+        <span class="nav-label">Vocab 20</span>
+      </button>
+      <button class="nav-item" data-tab="grammar">
+        <span class="nav-icon">🧩</span>
+        <span class="nav-label">Grammar</span>
+      </button>
+      <button class="nav-item" data-tab="speak">
+        <span class="nav-icon">🎙️</span>
+        <span class="nav-label">Speak</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Badges & Rank Modal -->
+  <div id="badges-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="badges-title">
+    <div class="modal-sheet modal-scroll">
+      <div class="modal-header">
+        <h3 id="badges-title">Pangkat &amp; Lencana</h3>
+        <button id="close-badges" class="icon-btn" aria-label="Tutup">✕</button>
+      </div>
+      <div id="badges-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="settings-title">Pengaturan Belajar</h3>
+        <button id="close-settings" class="icon-btn" aria-label="Tutup">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-row">
+          <div>
+            <strong>Mode Gelap</strong>
+            <p class="muted-sm">Nyaman untuk belajar di malam hari</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-dark-mode" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Aksen Suara Audio</strong>
+            <p class="muted-sm">Pilih aksen bahasa Inggris</p>
+          </div>
+          <select id="select-accent" class="select-input">
+            <option value="en-US">Amerika (US)</option>
+            <option value="en-GB">Inggris (UK)</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Tampilan Lebar (Desktop)</strong>
+            <p class="muted-sm">Mode bingkai HP atau lebih lebar</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-full-width" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-divider"></div>
+
+        <div class="setting-actions">
+          <button id="btn-reset-progress" class="btn-outline danger-text">🗑️ Reset Semua Progres Belajar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script defer src="data/vocab.js"></script>
+  <script defer src="data/grammar.js"></script>
+  <script defer src="data/speaking.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

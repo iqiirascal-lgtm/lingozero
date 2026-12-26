@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="40" y1="472" x2="472" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="100%" stop-color="#7C3AED" />
+    </linearGradient>
+    <mask id="bubbleCutout">
+      <rect width="512" height="512" fill="white" />
+      <!-- Upward zig-zag growth arrow cutout -->
+      <path d="M168 292 L218 242 L254 272 L320 206" stroke="black" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M276 206 H322 V252" stroke="black" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" />
+    </mask>
+  </defs>
+
+  <!-- Rounded Square Badge -->
+  <rect width="512" height="512" rx="124" fill="url(#bgGrad)" />
+
+  <!-- White Speech Bubble with Cutout Arrow -->
+  <path
+    d="M172 138 H320 C364 138 394 168 394 212 V284 C394 328 364 358 320 358 H212 L166 398 C156 406 144 399 146 386 L154 350 C120 338 102 312 102 284 V212 C102 168 132 138 172 138 Z"
+    fill="#FFFFFF"
+    mask="url(#bubbleCutout)"
+  />
+
+  <!-- Mint-Emerald 4-Point Spark -->
+  <path
+    d="M398 92 C402 118 414 130 440 134 C414 138 402 150 398 176 C394 150 382 138 356 134 C382 130 394 118 398 92 Z"
+    fill="#34D399"
+  />
+</svg>

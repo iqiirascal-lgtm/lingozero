@@ -4,7 +4,15 @@
   "description": "Aplikasi web mobile belajar bahasa Inggris dari nol: 20 kosakata/hari, grammar lengkap, dan latihan speaking.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#F6F8FB",
+  "background_color": "#F5F7FB",
   "theme_color": "#4F46E5",
-  "orientation": "portrait"
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "assets/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
